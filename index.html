@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Bilingual Academic Publishing &amp; SVG Studio (NCERT/CBSE)</title>
+  <meta name="description" content="Universal Bilingual Academic Publishing Studio — CBSE/NCERT Exam Papers, Study Notes, Lab Worksheets, Custom Templates, OMR Sheets, Multi-Set A–Z Engine & 13 Parametric SVGs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Source+Serif+4:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <link rel="stylesheet" href="src/styles/studio.css" />
+  <link rel="stylesheet" href="src/styles/print.css" />
+</head>
+<body>
+  <header class="studio-header no-print">
+    <div class="brand-wrap">
+      <div class="brand-badge" aria-hidden="true">N</div>
+      <div>
+        <h1 class="brand-title">Universal Bilingual Academic Publishing Studio</h1>
+        <p class="brand-sub">NCERT/CBSE Exam • Study Notes • Lab Manual • OMR • Multi-Set A–Z • 13 Parametric SVGs</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="studio-switch" role="group" aria-label="Primary Studio Switch">
+        <button type="button" class="switch-seg active" id="switch-exam-studio">📝 Exam Studio</button>
+        <button type="button" class="switch-seg" id="switch-book-studio">📚 Pro Book &amp; Notes</button>
+      </div>
+      <select class="mode-select-dark" id="select-doc-mode" aria-label="Document Mode">
+        <option value="exam">Mode A: CBSE/Board Exam Paper</option>
+        <option value="notes">Mode B: Textbook / Study Notes</option>
+        <option value="worksheet">Mode C: Worksheet / Lab Manual</option>
+        <option value="custom">Mode D: ✨ Custom Format Builder</option>
+      </select>
+      <button type="button" class="btn btn-accent" id="btn-open-ai">✨ Generate with AI</button>
+      <button type="button" class="btn btn-dark" id="btn-open-branding">🏫 Branding</button>
+      <button type="button" class="btn btn-dark" id="btn-undo" aria-label="Undo">↶</button>
+      <button type="button" class="btn btn-dark" id="btn-redo" aria-label="Redo">↷</button>
+      <button type="button" class="btn btn-dark" id="btn-import-json">Import</button>
+      <input type="file" id="file-import-json" accept=".json" class="hidden" />
+      <button type="button" class="btn btn-dark" id="btn-export-json">Export JSON</button>
+      <button type="button" class="btn btn-primary" id="btn-print-pdf">Print / PDF</button>
+    </div>
+  </header>
+
+  <nav class="studio-tabs no-print" aria-label="Studio sections">
+    <div class="tab-group">
+      <button type="button" class="tab-btn active" data-tab="composer">1. Studio Composer &amp; Live A4</button>
+      <button type="button" class="tab-btn" data-tab="svg">2. SVG Diagram Studio (13)</button>
+      <button type="button" class="tab-btn" data-tab="marking">3. Marking Scheme &amp; Master Key</button>
+      <button type="button" class="tab-btn" data-tab="blueprint">4. Blueprint &amp; Audit</button>
+      <button type="button" class="tab-btn" data-tab="omr">5. OMR Sheet</button>
+      <button type="button" class="tab-btn" data-tab="probook">6. 📚 Pro Book &amp; Revision Studio</button>
+    </div>
+    <div class="status-pills">
+      <span class="pill pill-ok" id="pill-marks-status">Marks Reconciled</span>
+      <span class="pill pill-info" id="pill-valid-status">Schema Valid</span>
+    </div>
+  </nav>
+
+  <main class="studio-main">
+    <!-- View 1: Composer + Live A4 Preview -->
+    <section id="view-composer">
+      <div class="split-grid">
+        <div class="panel editor-column no-print">
+          <div class="panel-head">
+            <h2 class="panel-title">Bilingual Document Composer</h2>
+            <div style="display:flex;gap:5px;align-items:center;">
+              <select class="select" id="select-voice-lang" style="width:auto;padding:3px 6px;font-size:11.5px;" aria-label="Voice dictation language">
+                <option value="en-IN">en-IN</option>
+                <option value="hi-IN">hi-IN</option>
+              </select>
+              <button type="button" class="btn btn-sm" id="btn-voice-dictate" title="Dictate a question using browser speech recognition">🎤 Dictate Question</button>
+            </div>
+          </div>
+          <div class="panel-body" id="composer-editor-body"></div>
+        </div>
+        <div class="panel">
+          <!-- Dynamic Multi-Set Pill Bar (Set-A up to Set-Z) -->
+          <div class="set-pill-bar no-print" id="multi-set-bar"></div>
+          <div class="preview-toolbar no-print">
+            <strong style="font-size:13px;" id="preview-mode-label">Live A4 Preview — CBSE/Board Exam Paper</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" id="btn-print-all-sets-top">Print All Sets (Bundle PDF)</button>
+              <button type="button" class="btn btn-sm btn-primary" id="btn-print-composer">Print Active Sheet</button>
+            </div>
+          </div>
+          <div class="preview-stage" id="paper-preview-stage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 2: Parametric SVG Diagram Studio -->
+    <section id="view-svg" class="hidden">
+      <div id="svg-studio-panel"></div>
+    </section>
+
+    <!-- View 3: Marking Scheme & Dynamic Master Answer Key Matrix -->
+    <section id="view-marking" class="hidden">
+      <div class="panel">
+        <div class="preview-toolbar no-print">
+          <strong style="font-size:13px;">Bilingual Marking Scheme &amp; Dynamic Multi-Set Master Key</strong>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-accent" id="btn-sync-marking-steps">⚡ Auto-Sync Step Breakups</button>
+            <button type="button" class="btn btn-sm" id="btn-print-all-sets-marking">Print All Sets (Bundle PDF)</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-print-marking">Print Marking Scheme PDF</button>
+          </div>
+        </div>
+        <div class="preview-stage" id="marking-preview-stage"></div>
+      </div>
+    </section>
+
+    <!-- View 4: Blueprint & Audit -->
+    <section id="view-blueprint" class="hidden">
+      <div class="panel">
+        <div class="preview-toolbar no-print">
+          <strong style="font-size:13px;">CBSE / NCERT Exam Blueprint &amp; Reconciliation</strong>
+          <button type="button" class="btn btn-sm btn-primary" id="btn-print-blueprint">Print Blueprint PDF</button>
+        </div>
+        <div class="preview-stage" id="blueprint-preview-stage"></div>
+      </div>
+    </section>
+
+    <!-- View 5: 1-Click OMR Bubble Sheet Generator -->
+    <section id="view-omr" class="hidden">
+      <div class="panel">
+        <div class="preview-toolbar no-print">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong style="font-size:13px;">1-Click Printable A4 OMR Bubble Sheet</strong>
+            <label style="font-size:12px;font-weight:600;">MCQ Bubbles:
+              <input type="number" id="input-omr-count" min="1" max="100" class="input" style="width:70px;display:inline-block;padding:3px 6px;" />
+            </label>
+            <button type="button" class="btn btn-sm" id="btn-omr-auto">Auto-Match Paper MCQs</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="btn-print-omr">Print OMR Sheet PDF</button>
+        </div>
+        <div class="preview-stage" id="omr-preview-stage"></div>
+      </div>
+    </section>
+    <!-- View 6: Pro Book, AI Notes, Revision Cheat-Sheet, Diagram Atlas & Flashcards -->
+    <section id="view-probook" class="hidden">
+      <div class="split-grid">
+        <div class="panel editor-column no-print">
+          <div class="panel-head">
+            <h2 class="panel-title">📚 AI Pro Book &amp; Revision Studio</h2>
+            <span class="badge" style="background:#f3e8ff;color:#6d28d9;">AI Publishing</span>
+          </div>
+          <div class="panel-body" id="probook-editor-body"></div>
+        </div>
+        <div class="panel">
+          <div class="preview-toolbar no-print">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <strong style="font-size:13px;">Pro Book Output:</strong>
+              <button type="button" class="btn btn-sm" data-book-format="book">📖 Textbook</button>
+              <button type="button" class="btn btn-sm" data-book-format="cheatsheet">⚡ Cheat Sheet</button>
+              <button type="button" class="btn btn-sm" data-book-format="atlas">🧠 Diagram Atlas</button>
+              <button type="button" class="btn btn-sm" data-book-format="flashcards">🗂️ Flashcards</button>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" id="btn-export-book-json">Export Book JSON</button>
+              <button type="button" class="btn btn-sm btn-primary" id="btn-print-probook">Print / Save PDF</button>
+            </div>
+          </div>
+          <div class="preview-stage" id="probook-preview-stage"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hidden container used exclusively when printing all generated sets sequentially -->
+  <div id="bundle-print-container" class="hidden"></div>
+
+  <!-- Modal 1: AI Magic Paste & Multimodal OCR Dropzone -->
+  <div class="modal-backdrop hidden no-print" id="modal-ai" role="dialog" aria-modal="true" aria-labelledby="modal-ai-title">
+    <div class="modal-card">
+      <div class="panel-head">
+        <h3 class="panel-title" id="modal-ai-title">✨ AI Magic Paste &amp; Handwritten Note OCR</h3>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-ai">✕ Close</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">Upload Image / Handwritten Note (Multimodal OCR)</label>
+        <div class="ocr-dropzone" id="ocr-dropzone">
+          <div style="font-weight:700;font-size:13px;">📷 Click to Upload Photo of Rough Notes or Old Exam Paper</div>
+          <div style="font-size:11.5px;color:#475569;margin-top:3px;">Supports PNG, JPG, WebP — extracts equations, questions &amp; matching NCERT SVGs</div>
+          <input type="file" id="file-ocr-image" accept="image/*" class="hidden" />
+          <div id="ocr-preview-wrap"></div>
+        </div>
+
+        <label class="field-label">Or Paste Raw Notes / Describe Desired Bilingual Paper</label>
+        <textarea class="textarea" id="ai-prompt-input" style="min-height:110px;" placeholder="e.g., Class 10 Science 20 marks paper on Electricity & Chemical Reactions in English + Hindi..."></textarea>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px;">
+          <button type="button" class="btn btn-sm" data-ai-sample="Class 10 Science paper: A 24V battery is connected across an 8Ω resistor. Calculate current I with Ohm's Law diagram in English + Hindi.">Sample: 24V / 8Ω Circuit</button>
+          <button type="button" class="btn btn-sm" data-ai-sample="Class 10 Social Science timeline of Indian history and horizontal economic bar chart in English + Hindi">Sample: Social Science</button>
+          <button type="button" class="btn btn-sm" data-ai-sample="Class 10 Mathematics Trigonometry and Cylinder mensuration paper in English + Hindi">Sample: Maths</button>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn" data-close-modal="modal-ai">Cancel</button>
+          <button type="button" class="btn btn-accent" id="btn-run-ai-magic">✨ Generate Bilingual Paper</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: School / Coaching Branding & Watermark Settings -->
+  <div class="modal-backdrop hidden no-print" id="modal-branding" role="dialog" aria-modal="true" aria-labelledby="modal-branding-title">
+    <div class="modal-card">
+      <div class="panel-head">
+        <h3 class="panel-title" id="modal-branding-title">🏫 School / Coaching Branding &amp; Watermark</h3>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-branding">✕ Close</button>
+      </div>
+      <div class="modal-body" id="branding-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="studio-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="src/app/studio.js"></script>
+</body>
+</html>

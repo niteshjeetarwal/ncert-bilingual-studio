@@ -1,0 +1,112 @@
+/* Strict A4 / Legal Multi-Page Pagination & Print Overflow Guard */
+@page {
+  size: A4 portrait;
+  margin: 13mm 13mm 15mm 13mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print,
+  .studio-header,
+  .studio-tabs,
+  .set-pill-bar,
+  .editor-column,
+  .preview-toolbar,
+  .modal-backdrop,
+  .toast {
+    display: none !important;
+  }
+
+  .studio-main,
+  .split-grid,
+  .panel,
+  .preview-stage {
+    display: block !important;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .exam-sheet {
+    width: 100% !important;
+    min-height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    font-size: 10.2pt !important;
+    overflow: visible !important;
+  }
+
+  .print-page-break-before {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  .sheet-section-header,
+  .notes-heading-green {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .callout-amber,
+  .omr-section-title,
+  .notes-sec-badge {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .q-block,
+  .options-grid,
+  .diagram-figure,
+  .instructions-box,
+  .notes-topic-card,
+  .worksheet-blank-row,
+  .omr-top-grid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .diagram-figure svg {
+    border: none !important;
+  }
+
+  .matrix-scroll-wrap {
+    overflow: visible !important;
+  }
+
+  /* When bundle print container is active, hide active tab panels and print only bundle */
+  body.printing-bundle main.studio-main {
+    display: none !important;
+  }
+
+  body.printing-bundle #bundle-print-container {
+    display: block !important;
+  }
+}
+
+@media print {
+  .pro-cover-ribbon,
+  .worked-example-box,
+  .flashcard-q,
+  .flashcard-a {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .flashcard-box,
+  .worked-example-box {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
